@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spd-updater"
+version = "0.1.0"
+description = "Install, update, and sync Shattered Pixel Dungeon with cloud save support"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]",
+    "httpx",
+    "platformdirs",
+    "google-auth-oauthlib",
+]
+
+[project.scripts]
+spd-updater = "spd_updater.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
